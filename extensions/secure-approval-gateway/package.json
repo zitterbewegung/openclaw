@@ -1,0 +1,16 @@
+{
+  "name": "@openclaw/secure-approval-gateway",
+  "version": "2026.2.27",
+  "description": "Human-in-the-loop approval gateway for high-risk tool calls via Signal",
+  "type": "module",
+  "dependencies": {
+    "@signalapp/libsignal-client": "^0.87.5",
+    "protobufjs": "^7.4.0",
+    "zod": "^4.3.6"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

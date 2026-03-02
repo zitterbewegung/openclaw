@@ -8,6 +8,9 @@
     "ws": "^8.19.0",
     "zod": "^4.3.6"
   },
+  "optionalDependencies": {
+    "vosk": "^0.3.45"
+  },
   "openclaw": {
     "extensions": [
       "./index.ts"

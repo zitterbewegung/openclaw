@@ -407,6 +407,12 @@ importers:
 
   extensions/open-prose: {}
 
+  extensions/secure-approval-gateway:
+    dependencies:
+      zod:
+        specifier: ^4.3.6
+        version: 4.3.6
+
   extensions/signal: {}
 
   extensions/slack: {}

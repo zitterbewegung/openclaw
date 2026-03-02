@@ -1,0 +1,179 @@
+{
+  "id": "secure-approval-gateway",
+  "uiHints": {
+    "enabled": {
+      "label": "Enable Approval Gateway"
+    },
+    "signal.baseUrl": {
+      "label": "Signal CLI Base URL",
+      "advanced": true
+    },
+    "signal.account": {
+      "label": "Signal Account (E.164)",
+      "placeholder": "+15550001234"
+    },
+    "signal.approverNumber": {
+      "label": "Approver Signal Number",
+      "placeholder": "+15550001234"
+    },
+    "highRiskTools": {
+      "label": "High-Risk Tool Patterns"
+    },
+    "requestExpiryMs": {
+      "label": "Request Expiry (ms)",
+      "advanced": true
+    },
+    "voipEscalation.enabled": {
+      "label": "Enable VoIP Escalation",
+      "advanced": true
+    },
+    "voipEscalation.escalateAfterMs": {
+      "label": "Escalation Delay (ms)",
+      "advanced": true
+    },
+    "voipEscalation.toNumber": {
+      "label": "VoIP Escalation Number",
+      "placeholder": "+15550001234",
+      "advanced": true
+    },
+    "rateLimiting.maxPendingRequests": {
+      "label": "Max Pending Requests",
+      "advanced": true
+    },
+    "rateLimiting.maxRequestsPerMinute": {
+      "label": "Max Requests/Minute",
+      "advanced": true
+    },
+    "rateLimiting.cooldownAfterDenyMs": {
+      "label": "Cooldown After Deny (ms)",
+      "advanced": true
+    },
+    "encryption.keySource": {
+      "label": "Encryption Key Source",
+      "advanced": true
+    },
+    "encryption.keyEnvVar": {
+      "label": "Key Env Var Name",
+      "sensitive": true,
+      "advanced": true
+    },
+    "allowedApproverNumbers": {
+      "label": "Allowed Approver Numbers"
+    },
+    "redactParams": {
+      "label": "Redact Params in Messages",
+      "advanced": true
+    },
+    "audit.logDir": {
+      "label": "Audit Log Directory",
+      "advanced": true
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "signal": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "baseUrl": {
+            "type": "string"
+          },
+          "account": {
+            "type": "string",
+            "pattern": "^\\+[1-9]\\d{1,14}$"
+          },
+          "approverNumber": {
+            "type": "string",
+            "pattern": "^\\+[1-9]\\d{1,14}$"
+          }
+        }
+      },
+      "highRiskTools": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "requestExpiryMs": {
+        "type": "integer",
+        "minimum": 10000,
+        "maximum": 600000
+      },
+      "voipEscalation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "escalateAfterMs": {
+            "type": "integer",
+            "minimum": 5000
+          },
+          "toNumber": {
+            "type": "string",
+            "pattern": "^\\+[1-9]\\d{1,14}$"
+          }
+        }
+      },
+      "rateLimiting": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "maxPendingRequests": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "maxRequestsPerMinute": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cooldownAfterDenyMs": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "encryption": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "keySource": {
+            "type": "string",
+            "enum": ["env", "file", "keychain"]
+          },
+          "keyEnvVar": {
+            "type": "string"
+          },
+          "keyFilePath": {
+            "type": "string"
+          }
+        }
+      },
+      "allowedApproverNumbers": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^\\+[1-9]\\d{1,14}$"
+        }
+      },
+      "redactParams": {
+        "type": "boolean"
+      },
+      "audit": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "logDir": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
